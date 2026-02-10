@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M A Pottery Shop — Handmade Terracotta, Bengaluru</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --clay: #b5651d;
+    --clay-dark: #8b4513;
+    --cream: #faf3eb;
+    --warm-white: #fdfbf7;
+    --earth: #3e2723;
+    --sand: #e8d5b7;
+    --terracotta: #c85a34;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--warm-white);
+    color: var(--earth);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--sand);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  nav .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--clay-dark);
+    letter-spacing: 0.02em;
+  }
+  nav .links { display: flex; gap: 2rem; list-style: none; }
+  nav .links a {
+    text-decoration: none;
+    color: var(--earth);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav .links a:hover { color: var(--terracotta); }
+
+  .hamburger {
+    display: none;
+    background: none; border: none; cursor: pointer;
+    flex-direction: column; gap: 5px;
+  }
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--earth); transition: 0.3s;
+  }
+
+  /* HERO */
+  .hero {
+    margin-top: 60px;
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+    background: linear-gradient(180deg, var(--cream) 0%, var(--warm-white) 100%);
+    border-bottom: 1px solid var(--sand);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    color: var(--clay-dark);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+  .hero p {
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    font-size: 1.05rem;
+    color: #6b5b4f;
+    line-height: 1.7;
+  }
+  .hero-cta {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background: var(--clay);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .hero-cta:hover { background: var(--clay-dark); }
+
+  /* SECTIONS */
+  section { padding: 4rem 2rem; max-width: 1000px; margin: 0 auto; }
+  section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: var(--clay-dark);
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+  }
+  section .underline {
+    width: 40px; height: 2px;
+    background: var(--terracotta);
+    margin-bottom: 2rem;
+  }
+
+  /* PRODUCTS */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .product-card {
+    border: 1px solid var(--sand);
+    background: var(--cream);
+    padding: 1.5rem;
+    transition: box-shadow 0.25s;
+  }
+  .product-card:hover {
+    box-shadow: 0 4px 20px rgba(139, 69, 19, 0.1);
+  }
+  .product-card .swatch {
+    width: 100%;
+    aspect-ratio: 1;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+  }
+  .product-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.3rem;
+    font-weight: 400;
+    color: var(--clay-dark);
+  }
+  .product-card .desc {
+    font-size: 0.88rem;
+    color: #7a6a5e;
+    margin-bottom: 0.8rem;
+  }
+  .product-card .price {
+    font-weight: 500;
+    color: var(--terracotta);
+    font-size: 0.95rem;
+  }
+  .product-card .add-btn {
+    margin-top: 0.8rem;
+    width: 100%;
+    padding: 0.55rem;
+    background: var(--earth);
+    color: #fff;
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .product-card .add-btn:hover { background: var(--clay-dark); }
+
+  /* ABOUT */
+  .about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .about-content p { color: #6b5b4f; font-size: 0.95rem; margin-bottom: 1rem; }
+  .about-sidebar {
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    padding: 1.5rem;
+  }
+  .about-sidebar h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--clay-dark);
+  }
+  .about-sidebar ul {
+    list-style: none;
+    font-size: 0.9rem;
+    color: #6b5b4f;
+  }
+  .about-sidebar li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--sand);
+  }
+  .about-sidebar li:last-child { border: none; }
+
+  /* CART */
+  .cart-drawer {
+    position: fixed;
+    top: 0; right: -400px;
+    width: 380px; max-width: 90vw;
+    height: 100vh;
+    background: var(--warm-white);
+    border-left: 1px solid var(--sand);
+    z-index: 200;
+    transition: right 0.35s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .cart-drawer.open { right: 0; }
+  .cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+    z-index: 199;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--sand);
+  }
+  .cart-header h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+  }
+  .cart-close {
+    background: none; border: none;
+    font-size: 1.4rem; cursor: pointer;
+    color: var(--earth);
+  }
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 1.5rem;
+  }
+  .cart-items .empty {
+    text-align: center;
+    color: #9a8a7e;
+    font-size: 0.9rem;
+    margin-top: 3rem;
+  }
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--sand);
+    font-size: 0.9rem;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 500; margin-bottom: 0.15rem; }
+  .cart-item-price { color: #7a6a5e; font-size: 0.85rem; }
+  .cart-item-qty {
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .cart-item-qty button {
+    width: 26px; height: 26px;
+    border: 1px solid var(--sand);
+    background: var(--cream);
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cart-item-qty button:hover { background: var(--sand); }
+  .cart-footer {
+    border-top: 1px solid var(--sand);
+    padding: 1.2rem 1.5rem;
+  }
+  .cart-total {
+    display: flex; justify-content: space-between;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  .checkout-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--clay);
+    color: #fff;
+    border: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .checkout-btn:hover { background: var(--clay-dark); }
+  .checkout-btn:disabled {
+    background: #bbb; cursor: default;
+  }
+
+  .cart-badge {
+    background: var(--terracotta);
+    color: #fff;
+    font-size: 0.65rem;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0.3rem;
+    vertical-align: middle;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .contact-form label {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+    color: #7a6a5e;
+    font-weight: 500;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--sand);
+    background: var(--cream);
+    font-family: inherit;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    color: var(--earth);
+    outline: none;
+    transition: border 0.2s;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--clay); }
+  .contact-form textarea { resize: vertical; min-height: 100px; }
+  .contact-form button {
+    padding: 0.7rem 2rem;
+    background: var(--earth);
+    color: #fff;
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .contact-form button:hover { background: var(--clay-dark); }
+
+  .contact-info { color: #6b5b4f; font-size: 0.95rem; }
+  .contact-info h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--clay-dark);
+    margin-bottom: 1rem;
+  }
+  .contact-info p { margin-bottom: 0.8rem; }
+  .contact-info a { color: var(--terracotta); text-decoration: none; }
+  .contact-info a:hover { text-decoration: underline; }
+
+  .map-embed {
+    width: 100%;
+    height: 250px;
+    border: 1px solid var(--sand);
+    margin-top: 1.5rem;
+    background: var(--cream);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--sand);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #9a8a7e;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--earth);
+    color: #fff;
+    padding: 0.7rem 1.5rem;
+    font-size: 0.85rem;
+    z-index: 300;
+    opacity: 0;
+    transition: all 0.35s ease;
+    pointer-events: none;
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* CHECKOUT MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+    padding: 2.5rem;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+  }
+  .modal h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    color: var(--clay-dark);
+  }
+  .modal p {
+    color: #6b5b4f;
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+  .modal button {
+    padding: 0.65rem 2rem;
+    background: var(--clay);
+    color: #fff;
+    border: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .hamburger { display: flex; }
+    nav .links {
+      display: none;
+      position: absolute;
+      top: 60px; left: 0; right: 0;
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--sand);
+      flex-direction: column;
+      padding: 1rem 2rem;
+      gap: 1rem;
+    }
+    nav .links.open { display: flex; }
+    .about-content { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero { padding: 4rem 1.5rem 3rem; }
+    section { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">M A Pottery</div>
+  <ul class="links" id="navLinks">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Visit</a></li>
+    <li><a href="#" onclick="openCart(); return false;">Cart <span class="cart-badge" id="cartCount">0</span></a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Clay, shaped by hand.</h1>
+  <p>Terracotta pottery made the old way — organic clay, no shortcuts, straight from Pottery Town, Bengaluru since three generations.</p>
+  <a href="#products" class="hero-cta">See what we make</a>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <h2>What We Make</h2>
+  <div class="underline"></div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>The Shop</h2>
+  <div class="underline"></div>
+  <div class="about-content">
+    <div>
+      <p>M A Pottery Shop sits in the middle of Pottery Town, Benson Town — one of the last remaining clusters of working potters in Bengaluru. The family has been throwing pots here for three generations, using the same red clay sourced from the outskirts of the city.</p>
+      <p>Everything is made on the wheel and fired in traditional kilns. No moulds, no factory lines. The cracks and colour variations you'll see aren't defects — they're the nature of the material. Each piece is a little different.</p>
+      <p>We make things meant to be used: cooking pots that season with age, water pots that keep things cool, planters that breathe. Some pieces are decorative, but even those start on the wheel.</p>
+    </div>
+    <div class="about-sidebar">
+      <h3>Quick facts</h3>
+      <ul>
+        <li>Location — Pottery Town, Benson Town, Bengaluru</li>
+        <li>Material — Organic red clay, locally sourced</li>
+        <li>Method — Wheel-thrown, kiln-fired</li>
+        <li>3rd generation family workshop</li>
+        <li>Open Mon–Sat, 9 AM – 6 PM</li>
+        <li>Walk-ins welcome, bulk orders accepted</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Find Us</h2>
+  <div class="underline"></div>
+  <div class="contact-grid">
+    <form class="contact-form" id="contactForm">
+      <label for="cf-name">Name</label>
+      <input type="text" id="cf-name" required>
+      <label for="cf-email">Email</label>
+      <input type="email" id="cf-email" required>
+      <label for="cf-msg">Message</label>
+      <textarea id="cf-msg" required></textarea>
+      <button type="submit">Send message</button>
+    </form>
+    <div class="contact-info">
+      <h3>Visit the workshop</h3>
+      <p>1st Main Rd, N C Colony<br>Pottery Town, Benson Town<br>Bengaluru, Karnataka</p>
+      <p>Mon – Sat: 9:00 AM – 6:00 PM<br>Sunday: Closed</p>
+      <p>Phone: <a href="tel:+919876543210">+91 98765 43210</a><br>
+         Email: <a href="mailto:hello@mapottery.in">hello@mapottery.in</a></p>
+      <iframe class="map-embed" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.4!2d77.6!3d13.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sPottery+Town+Bangalore!5e0!3m2!1sen!2sin!4v1700000000000" allowfullscreen loading="lazy" title="Map to M A Pottery"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  M A Pottery Shop &middot; Pottery Town, Bengaluru &middot; Made with clay and patience
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your cart</h3>
+    <button class="cart-close" id="cartClose">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="empty">Nothing here yet.</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">&#8377;0</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Checkout</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <h3>Thank you!</h3>
+    <p id="modalMsg">Your order has been noted. We'll get in touch to confirm details and arrange delivery or pickup from the shop.</p>
+    <button onclick="closeModal()">Done</button>
+  </div>
+</div>
+
+<script>
+  // --- Product data ---
+  const products = [
+    { id: 1, name: "Cooking Handi", desc: "Traditional slow-cook pot. Seasons beautifully over time.", price: 350, emoji: "🍯" },
+    { id: 2, name: "Water Pot (Matka)", desc: "Keeps water naturally cool. 8-litre capacity.", price: 280, emoji: "🏺" },
+    { id: 3, name: "Curd Setter", desc: "Small pot for setting curd overnight. Porous clay does the work.", price: 150, emoji: "🥛" },
+    { id: 4, name: "Garden Planter", desc: "Breathable terracotta, good drainage. 10-inch diameter.", price: 220, emoji: "🪴" },
+    { id: 5, name: "Serving Bowl Set", desc: "Set of 4 bowls. Great for dal, chutney, raita.", price: 400, emoji: "🥣" },
+    { id: 6, name: "Decorative Diya Set", desc: "12 hand-shaped oil lamps. For festivals or everyday use.", price: 180, emoji: "🪔" },
+    { id: 7, name: "Tandoor Pot", desc: "Deep-bellied pot for tandoor-style cooking on stovetop.", price: 500, emoji: "🫕" },
+    { id: 8, name: "Wall Hanging Plate", desc: "Painted terracotta plate with traditional motifs. 12-inch.", price: 600, emoji: "🍽️" },
+    { id: 9, name: "Chai Kulhad (Set of 6)", desc: "Unglazed clay cups. The way chai is meant to taste.", price: 120, emoji: "☕" },
+  ];
+
+  // --- Cart state ---
+  let cart = [];
+
+  // --- Render products ---
+  const grid = document.getElementById("productsGrid");
+  products.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML = `
+      <div class="swatch">${p.emoji}</div>
+      <h3>${p.name}</h3>
+      <p class="desc">${p.desc}</p>
+      <p class="price">&#8377;${p.price}</p>
+      <button class="add-btn" data-id="${p.id}">Add to cart</button>
+    `;
+    grid.appendChild(card);
+  });
+
+  // --- Add to cart ---
+  grid.addEventListener("click", e => {
+    if (!e.target.matches(".add-btn")) return;
+    const id = Number(e.target.dataset.id);
+    const existing = cart.find(c => c.id === id);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ id, qty: 1 });
+    }
+    updateCart();
+    showToast("Added to cart");
+  });
+
+  // --- Cart rendering ---
+  function updateCart() {
+    const container = document.getElementById("cartItems");
+    const totalCount = cart.reduce((s, c) => s + c.qty, 0);
+    document.getElementById("cartCount").textContent = totalCount;
+    document.getElementById("checkoutBtn").disabled = cart.length === 0;
+
+    if (cart.length === 0) {
+      container.innerHTML = '<p class="empty">Nothing here yet.</p>';
+      document.getElementById("cartTotal").textContent = "₹0";
+      return;
+    }
+
+    let total = 0;
+    container.innerHTML = "";
+    cart.forEach(item => {
+      const p = products.find(x => x.id === item.id);
+      const subtotal = p.price * item.qty;
+      total += subtotal;
+      const div = document.createElement("div");
+      div.className = "cart-item";
+      div.innerHTML = `
+        <div class="cart-item-info">
+          <div class="cart-item-name">${p.name}</div>
+          <div class="cart-item-price">₹${p.price} each</div>
+        </div>
+        <div class="cart-item-qty">
+          <button data-id="${item.id}" data-action="dec">&minus;</button>
+          <span>${item.qty}</span>
+          <button data-id="${item.id}" data-action="inc">+</button>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+    document.getElementById("cartTotal").textContent = "₹" + total;
+  }
+
+  // --- Cart quantity buttons ---
+  document.getElementById("cartItems").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-action]");
+    if (!btn) return;
+    const id = Number(btn.dataset.id);
+    const action = btn.dataset.action;
+    const item = cart.find(c => c.id === id);
+    if (!item) return;
+    if (action === "inc") item.qty++;
+    if (action === "dec") {
+      item.qty--;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+    }
+    updateCart();
+  });
+
+  // --- Cart open/close ---
+  function openCart() {
+    document.getElementById("cartDrawer").classList.add("open");
+    document.getElementById("cartOverlay").classList.add("open");
+  }
+  function closeCart() {
+    document.getElementById("cartDrawer").classList.remove("open");
+    document.getElementById("cartOverlay").classList.remove("open");
+  }
+  document.getElementById("cartClose").addEventListener("click", closeCart);
+  document.getElementById("cartOverlay").addEventListener("click", closeCart);
+
+  // --- Checkout ---
+  document.getElementById("checkoutBtn").addEventListener("click", () => {
+    if (cart.length === 0) return;
+    const total = cart.reduce((s, c) => {
+      const p = products.find(x => x.id === c.id);
+      return s + p.price * c.qty;
+    }, 0);
+    const count = cart.reduce((s, c) => s + c.qty, 0);
+    document.getElementById("modalMsg").textContent =
+      `Order placed — ${count} item${count > 1 ? "s" : ""}, ₹${total} total. We'll reach out to confirm details and arrange delivery or pickup from the shop.`;
+    document.getElementById("checkoutModal").classList.add("open");
+    cart = [];
+    updateCart();
+    closeCart();
+  });
+
+  function closeModal() {
+    document.getElementById("checkoutModal").classList.remove("open");
+  }
+
+  // --- Toast ---
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 1800);
+  }
+
+  // --- Contact form ---
+  document.getElementById("contactForm").addEventListener("submit", e => {
+    e.preventDefault();
+    e.target.reset();
+    showToast("Message sent — we'll reply soon");
+  });
+
+  // --- Mobile nav ---
+  document.getElementById("hamburger").addEventListener("click", () => {
+    document.getElementById("navLinks").classList.toggle("open");
+  });
+
+  // Close mobile nav on link click
+  document.querySelectorAll("#navLinks a").forEach(a => {
+    a.addEventListener("click", () => {
+      document.getElementById("navLinks").classList.remove("open");
+    });
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener("click", e => {
+      const target = document.querySelector(a.getAttribute("href"));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
+</script>
+</body>
+</html>
